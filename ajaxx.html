@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan JS - jQuery & AJAX (Simulasi)</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Tambahkan library jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background-color: #da1414ff;
+            color: white;
+            text-align: right;
+            padding: 10px;
+        }
+        
+        .content {
+            background: linear-gradient(to bottom, #f5f5f5, #ddd);
+            flex: 1;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #da1818ff;
+            padding: 15px;
+        }
+        
+        nav .menu {
+            padding: 20px;
+            flex: 1;
+            text-align: right;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+        
+        nav a:hover {
+            text-decoration: underline;
+        }
+        
+        section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            padding: 20px;
+            background-color: #f3f3f3;
+        }
+        
+        article {
+            background-color: #ffe599;
+            padding: 20px;
+        }
+        
+        aside {
+            background-color: #f9cb9c;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: #999999;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        
+        #toTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #f11010;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 50%;
+            display: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        #toTopBtn:hover {
+            opacity: 100%;
+            transform: scale(1.1);
+        }
+        /* Notification box */
+        
+        #notifBox {
+            display: none;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            text-align: center;
+            max-width: 400px;
+        }
+        
+        #notifBox button {
+            padding: 6px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        
+        #passwordSection {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        #passwordInput {
+            padding: 8px;
+            width: 70%;
+            max-width: 300px;
+        }
+        
+        #displayPassword {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body style="height: 5000px;">
+    <header>
+        <p>Welcome</p>
+    </header>
+
+    <div class="content">
+        <nav>
+            <img src="logo.svg" alt="Logo MySite" style="max-width:70px; height:auto;">
+            <div class="menu">
+                <a href="latjs.html">Home</a>
+                <a href="profile.html">Profile</a>
+                <a href="data.html">Data</a>
+            </div>
+        </nav>
+
+        <section>
+            <article>
+                <h1 style="text-align:center">
+                    Seorang idol diketahui ingin menikahi ayam goreng
+                </h1>
+                <br>
+                <p>
+                    Seorang idol lokal naungan dari 48 sister group diketahui sangat mencintai ayam goreng hingga ia ingin menikahi si ayam gorengnya.
+                </p>
+
+                <!-- Form password -->
+                <div id="passwordSection">
+                    <h2>Masukkan Password</h2>
+                    <input id="passwordInput" type="password" placeholder="Ketik password..." />
+                    <button id="submitPasswordBtn">Submit</button>
+                </div>
+
+                <!-- Notification box -->
+                <div id="notifBox">
+                    <p id="notifText">Password tersimpan!</p>
+                    <button id="continueBtn">Continue</button>
+                    <button id="toggleBtn">Show</button>
+                </div>
+
+                <!-- Tempat menampilkan hasil -->
+                <p id="displayPassword"></p>
+            </article>
+
+            <aside>
+                <img src="holdup.jpg" alt="mata mata" style="max-width:270px; height:auto;">
+            </aside>
+        </section>
+    </div>
+
+    <button id="toTopBtn" title="Go to top">Atas</button>
+
+    <footer>
+        <p>Footer</p>
+    </footer>
+
+    <script>
+        // ====== Bagian jQuery ======
+        $(function() {
+            let realPassword = "";
+            let isShown = false;
+
+            // Klik tombol submit
+            $("#submitPasswordBtn").click(function() {
+                const pw = $("#passwordInput").val().trim();
+                if (pw === "") {
+                    alert("Isi password terlebih dahulu!");
+                    return;
+                }
+
+                realPassword = pw;
+                isShown = false;
+
+                // Tampilkan notification box
+                $("#notifBox").fadeIn(300);
+                $("#displayPassword").text("*".repeat(realPassword.length));
+
+                // Simulasi AJAX (tanpa server)
+                console.clear();
+                console.log("=== SIMULASI AJAX ===");
+                console.log("Data dikirim ke server (simulasi):", {
+                    password: realPassword
+                });
+
+                setTimeout(() => {
+                    console.log("Respon server (simulasi): Password diterima!");
+                }, 800);
+            });
+
+            // Toggle show/hide
+            $("#toggleBtn").click(function() {
+                if (realPassword === "") return;
+                isShown = !isShown;
+                if (isShown) {
+                    $("#displayPassword").text(realPassword);
+                    $(this).text("Hide");
+                } else {
+                    $("#displayPassword").text("*".repeat(realPassword.length));
+                    $(this).text("Show");
+                }
+            });
+
+            // Tombol continue
+            $("#continueBtn").click(function() {
+                alert("Lanjut ke langkah berikutnya!");
+            });
+        });
+    </script>
+</body>
+
+</html>
